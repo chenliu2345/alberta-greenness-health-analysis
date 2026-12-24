@@ -4,6 +4,8 @@ An exploratory 2023 environmental health project linking image analysis, statist
 
 > **Scope:** descriptive research and teaching only. The results are area-level associations. They do not estimate individual exposure, establish causation, rank communities, or support clinical, funding, or operational decisions.
 
+For the full project narrative, methods, key results, and limitations, start with the [project overview](PROJECT_OVERVIEW.md).
+
 ## Interactive walkthrough
 
 ```powershell

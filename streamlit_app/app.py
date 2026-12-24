@@ -72,6 +72,7 @@ def overview() -> None:
         with col:
             st.markdown(f"### {number} · {title}")
             st.write(detail)
+    evidence_download("PROJECT_OVERVIEW.md", "full project overview")
 
 
 def image_analysis() -> None:
@@ -92,6 +93,12 @@ def image_analysis() -> None:
         "LGA polygons to the raster CRS, applies a pixel-centre inclusion rule, "
         "and excludes NoData. The correction resolved the apparent discrepancy "
         "across all 132 LGAs."
+    )
+    st.markdown(
+        "| Run | Mean absolute difference | Maximum absolute difference |\n"
+        "|---|---:|---:|\n"
+        "| Before NoData correction | 2.28 percentage points | 18.24 percentage points |\n"
+        "| After NoData correction | 0.00 percentage points | 0.00 percentage points |"
     )
     st.success(
         "The NDVI comparison is a consistency check, not ground truth. "
@@ -121,7 +128,15 @@ def exploratory_analysis() -> None:
             ("Urban split", "40 / 92", "Urban-dominant / other LGAs"),
         ]
     )
-    st.subheader("Full-sample Spearman associations")
+    st.subheader("Full-sample association summary")
+    st.markdown(
+        "| Outcome | Pearson r | Spearman rho |\n"
+        "|---|---:|---:|\n"
+        "| Diabetes | 0.069 | 0.172 |\n"
+        "| Hypertension | 0.227 | 0.358 |\n"
+        "| COPD | 0.376 | 0.538 |\n"
+        "| Ischemic heart disease | 0.355 | 0.591 |"
+    )
     st.image(
         ASSETS.parent.parent / "courses/AIDA-2156/output/eda_green_by_urban_classification.png",
         caption="Green % by urban classification",
@@ -166,11 +181,37 @@ def maps() -> None:
     evidence_download("courses/AIDA-2362/gis-decision-brief.md", "GIS decision brief")
 
 
+def project_documents() -> None:
+    st.title("Project documents")
+    st.write(
+        "Read the full project narrative, analysis plans, validation notes, "
+        "source information, and interpretation limits. The original source datasets are not included."
+    )
+    documents = {
+        "Full project overview": "PROJECT_OVERVIEW.md",
+        "Data sources and attribution": "DATA_SOURCES.md",
+        "Image-analysis plan": "courses/AIDA-2154/analysis-plan.md",
+        "Image validation and failure analysis": "courses/AIDA-2154/validation-and-failure-analysis.md",
+        "Image model and data card": "courses/AIDA-2154/model-and-data-card.md",
+        "EDA report": "courses/AIDA-2156/app-or-report/report.md",
+        "EDA limitations and next evidence": "courses/AIDA-2156/limitations-and-next-evidence.md",
+        "GIS decision brief": "courses/AIDA-2362/gis-decision-brief.md",
+        "Accessibility notes": "courses/AIDA-2156/app-or-report/accessibility-notes.md",
+    }
+    label = st.selectbox("Choose a document", list(documents))
+    relative_path = documents[label]
+    document = ROOT / relative_path
+    st.divider()
+    st.markdown(document.read_text(encoding="utf-8"))
+    evidence_download(relative_path, label.lower())
+
+
 pages = {
     "Overview": overview,
     "Image analysis": image_analysis,
     "Exploratory analysis": exploratory_analysis,
     "GIS maps": maps,
+    "Project documents": project_documents,
 }
 selection = st.sidebar.radio("Explore the project", list(pages))
 pages[selection]()
