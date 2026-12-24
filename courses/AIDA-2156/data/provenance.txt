@@ -1,0 +1,1 @@
+The original workbook and prepared LGA-level analysis table are not included in this public snapshot. Source pages and reuse/attribution notes are in the repository-level DATA_SOURCES.md. The analysis unit is the Alberta LGA, not an individual person.

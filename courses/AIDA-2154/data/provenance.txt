@@ -1,0 +1,1 @@
+Source rasters and boundary files are not included in this portfolio snapshot. Official product pages, study period, attribution notes, and reuse reminders are in the repository-level DATA_SOURCES.md. Green/grey class value 2 is treated as Green; NoData value 3 is excluded from valid pixels.
